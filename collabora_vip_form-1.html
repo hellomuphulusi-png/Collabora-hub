@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collabora VIP Circle — Member Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2D6A4F;
+    --green-dark: #1B4332;
+    --green-light: #40916C;
+    --orange: #E07B39;
+    --orange-light: #F4A261;
+    --beige: #F5F0E8;
+    --beige-dark: #EDE8DC;
+    --beige-deeper: #D9D0BC;
+    --white: #FFFFFF;
+    --text: #1A1A1A;
+    --text-muted: #6B6B6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--beige);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Decorative top band */
+  .top-band {
+    height: 6px;
+    background: linear-gradient(90deg, var(--green-dark) 0%, var(--green) 40%, var(--orange) 70%, var(--orange-light) 100%);
+  }
+
+  /* Header */
+  .header {
+    background: var(--green-dark);
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(224, 123, 57, 0.12);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .header h1 span {
+    color: var(--orange-light);
+  }
+
+  .header-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+
+  /* Note box */
+  .note-banner {
+    background: var(--orange);
+    color: var(--white);
+    text-align: center;
+    padding: 14px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  .note-banner strong { font-weight: 700; }
+
+  /* Main container */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* Intro card */
+  .intro-card {
+    background: var(--white);
+    border-left: 4px solid var(--green);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 16px rgba(45,106,79,0.07);
+  }
+
+  .intro-card p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .intro-card a {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Section label */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 20px;
+  }
+
+  .section-label .dot {
+    width: 10px;
+    height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--green-dark);
+    letter-spacing: 0.2px;
+  }
+
+  /* Form card */
+  .form-card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 32px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-group:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-dark);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  label .required {
+    color: var(--orange);
+    margin-left: 3px;
+  }
+
+  label .hint {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--beige);
+    border: 1.5px solid var(--beige-deeper);
+    border-radius: 4px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+    background: var(--white);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232D6A4F' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+  /* Radio & Checkbox groups */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .options-grid.single { grid-template-columns: 1fr; }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--beige);
+    border: 1.5px solid var(--beige-deeper);
+    border-radius: 4px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .option-item:hover {
+    border-color: var(--green-light);
+    background: var(--beige-dark);
+  }
+
+  .option-item input[type="radio"],
+  .option-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .option-item span {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--beige-dark);
+    margin: 28px 0;
+  }
+
+  /* Benefits reminder */
+  .benefits-strip {
+    background: var(--green-dark);
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+
+  .benefits-strip h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--orange-light);
+    margin-bottom: 14px;
+  }
+
+  .benefits-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+
+  .benefits-list li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .benefits-list li::before {
+    content: '✦';
+    color: var(--orange);
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* Expiry badge */
+  .expiry-note {
+    background: rgba(224,123,57,0.15);
+    border: 1px solid rgba(224,123,57,0.35);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 500;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  /* Consent */
+  .consent-group {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--beige);
+    border: 1.5px solid var(--beige-deeper);
+    border-radius: 4px;
+    padding: 16px;
+    cursor: pointer;
+  }
+
+  .consent-group input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+  }
+
+  .consent-group span {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* Submit button */
+  .submit-wrap {
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  .btn-submit {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 17px 52px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-submit:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+  }
+
+  .submit-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 12px;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--green-dark);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .footer-brand span { color: var(--orange-light); }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 560px) {
+    .form-card { padding: 24px 20px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .benefits-list { grid-template-columns: 1fr; }
+    .intro-card { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-band"></div>
+
+<div class="header">
+  <div class="header-badge">Members Only · Invite Only</div>
+  <h1>Collabora <span>VIP Circle</span></h1>
+  <p class="header-sub">Member Registration Form · 2025</p>
+</div>
+
+<div class="note-banner">
+  <strong>Please note:</strong> Collabora VIP Circle is currently in its testing phase. Some details may evolve along the way. Your feedback shapes what we build.
+</div>
+
+<div class="container">
+
+  <div class="intro-card">
+    <p>Welcome. Before completing this form, please read the <a href="#">Collabora VIP Circle Member Guide</a> so you understand exactly what you are joining and all the benefits available to you. Once you submit this form your details will be used to personalise your VIP experience.</p>
+  </div>
+
+  <!-- SECTION 1: Personal Details -->
+  <div class="section-label">
+    <div class="dot"></div>
+    <h2>Your Personal Details</h2>
+  </div>
+
+  <div class="form-card">
+    <div class="form-group">
+      <label>Full Name <span class="required">*</span></label>
+      <input type="text" placeholder="Your full name">
+    </div>
+
+    <div class="form-group">
+      <label>Email Address <span class="required">*</span></label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+
+    <div class="form-group">
+      <label>WhatsApp Number <span class="required">*</span>
+        <span class="hint">Include country code e.g. +27 82 000 0000</span>
+      </label>
+      <input type="tel" placeholder="+27 82 000 0000">
+    </div>
+
+    <div class="form-group">
+      <label>City / Province <span class="required">*</span></label>
+      <select>
+        <option value="" disabled selected>Select your province</option>
+        <option>Gauteng</option>
+        <option>Western Cape</option>
+        <option>KwaZulu-Natal</option>
+        <option>Eastern Cape</option>
+        <option>Limpopo</option>
+        <option>Mpumalanga</option>
+        <option>North West</option>
+        <option>Free State</option>
+        <option>Northern Cape</option>
+        <option>Outside South Africa</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Freelance Profile -->
+  <div class="section-label">
+    <div class="dot"></div>
+    <h2>Your Freelance Profile</h2>
+  </div>
+
+  <div class="form-card">
+    <div class="form-group">
+      <label>What is your primary freelance skill? <span class="required">*</span></label>
+      <select>
+        <option value="" disabled selected>Select your main skill</option>
+        <option>Copywriting and Content Writing</option>
+        <option>Graphic Design and Visual Branding</option>
+        <option>Social Media Management</option>
+        <option>Virtual Assistance and Admin Support</option>
+        <option>Web Development and Design</option>
+        <option>Photography</option>
+        <option>Video Production and Editing</option>
+        <option>Digital Marketing</option>
+        <option>PR and Communications</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>How long have you been freelancing? <span class="required">*</span></label>
+      <div class="options-grid">
+        <label class="option-item">
+          <input type="radio" name="experience" value="less1">
+          <span>Less than 1 year</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="experience" value="1-2">
+          <span>1 to 2 years</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="experience" value="3-5">
+          <span>3 to 5 years</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="experience" value="5plus">
+          <span>More than 5 years</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>What is your current monthly freelance income range (ZAR)?</label>
+      <select>
+        <option value="" disabled selected>Select a range</option>
+        <option>R0 to R3,000 (just starting out)</option>
+        <option>R3,001 to R8,000</option>
+        <option>R8,001 to R15,000</option>
+        <option>R15,001 to R30,000</option>
+        <option>R30,000 and above</option>
+        <option>Prefer not to say</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>What is your biggest challenge as a freelancer right now?</label>
+      <textarea placeholder="Share briefly what is holding you back or what you would like to improve..."></textarea>
+    </div>
+  </div>
+
+  <!-- SECTION 3: VIP Benefits -->
+  <div class="section-label">
+    <div class="dot"></div>
+    <h2>Your VIP Benefits</h2>
+  </div>
+
+  <div class="benefits-strip">
+    <h3>What you get as a VIP Member</h3>
+    <ul class="benefits-list">
+      <li>Free mentorship with founder Muphulusi Nefale</li>
+      <li>x1 free 30-min consultation call per month</li>
+      <li>Exclusive job leads and opportunities</li>
+      <li>VIP event and webinar discounts</li>
+      <li>Monthly free VIP-only webinar</li>
+      <li>Premium ZAR resource library</li>
+      <li>Private talent directory access</li>
+      <li>Monthly member spotlight feature</li>
+      <li>Priority event registration access</li>
+      <li>Accountability buddy system</li>
+    </ul>
+    <div class="expiry-note">
+      Mentorship benefit expires May 2027. Please make full use of it within this period.
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-group">
+      <label>Which benefits are most important to you? <span class="required">*</span>
+        <span class="hint">Select all that apply</span>
+      </label>
+      <div class="options-grid single">
+        <label class="option-item">
+          <input type="checkbox" name="benefit">
+          <span>Free mentorship and consultation calls with Muphulusi Nefale</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="benefit">
+          <span>Exclusive job leads and paid opportunities</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="benefit">
+          <span>VIP event and webinar discounts</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="benefit">
+          <span>Premium resources and templates in ZAR</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="benefit">
+          <span>Networking and talent directory</span>
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="benefit">
+          <span>Monthly spotlight and visibility boost</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="form-group">
+      <label>Are you interested in booking your first free consultation call?</label>
+      <div class="options-grid">
+        <label class="option-item">
+          <input type="radio" name="consult" value="yes_soon">
+          <span>Yes, as soon as possible</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="consult" value="yes_later">
+          <span>Yes, within the next month</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="consult" value="not_yet">
+          <span>Not yet, still settling in</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="consult" value="unsure">
+          <span>Not sure yet</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: How you joined -->
+  <div class="section-label">
+    <div class="dot"></div>
+    <h2>How You Joined</h2>
+  </div>
+
+  <div class="form-card">
+    <div class="form-group">
+      <label>How did you become a VIP member? <span class="required">*</span></label>
+      <div class="options-grid single">
+        <label class="option-item">
+          <input type="radio" name="how" value="event">
+          <span>I attended a Collabora Hub paid event or webinar</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="how" value="active">
+          <span>I was an active member of the general Collabora Hub group</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="how" value="partner">
+          <span>I was referred by a Collabora Hub partner</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="how" value="nominated">
+          <span>I was nominated by an existing VIP member</span>
+        </label>
+        <label class="option-item">
+          <input type="radio" name="how" value="early">
+          <span>I was an early supporter of Collabora Hub</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>What is one goal you want to achieve in the next 90 days? <span class="required">*</span></label>
+      <textarea placeholder="Be specific. What does success look like for you in 90 days?"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Any skills or services you can offer to fellow VIP members?
+        <span class="hint">This helps us build the talent directory for the group</span>
+      </label>
+      <textarea placeholder="e.g. I offer social media management, logo design, copywriting..."></textarea>
+    </div>
+  </div>
+
+  <!-- CONSENT -->
+  <div class="form-card">
+    <div class="form-group">
+      <label class="consent-group">
+        <input type="checkbox">
+        <span>I confirm that I have read the Collabora VIP Circle Member Guide. I understand this is a testing phase and some details may change. I agree to engage respectfully, not share VIP resources outside the group, and commit to contributing value to the community.</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button class="btn-submit">Submit My Registration</button>
+    <p class="submit-note">Your details are kept private and shared only within the Collabora Hub team.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-brand">Collabora <span>Hub</span></div>
+  <div class="footer-tagline">VIP Circle · South Africa's Freelance Inner Circle</div>
+</div>
+
+</body>
+</html>
